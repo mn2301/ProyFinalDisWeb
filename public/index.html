@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Control financiero de asociación</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/jspdf.umd.min.js" defer></script>
+  <script src="./vendor/jspdf.plugin.autotable.min.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Control financiero</h1>
+    <span id="usuario"></span>
+    <button
+      type="button"
+      id="menu-toggle"
+      class="menu-toggle"
+      aria-expanded="false"
+      aria-controls="admin-nav"
+      aria-label="Abrir menú de administración"
+      hidden>
+      <span aria-hidden="true">☰</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="login">
+      <h2>Iniciar sesión</h2>
+      <form id="form-login">
+        <label>Correo <input name="correo" type="email" required autocomplete="username"></label>
+        <label>Contraseña <input name="password" type="password" required autocomplete="current-password"></label>
+        <button>Entrar</button>
+      </form>
+      <p id="mensaje" role="status"></p>
+    </section>
+
+    <section id="portal" hidden>
+      <h2>Estado de cuenta</h2>
+      <div id="cargos"></div>
+      <div class="acciones-exportar">
+        <button type="button" id="exportar-csv">Descargar CSV</button>
+        <button type="button" id="exportar-pdf">Descargar PDF</button>
+        <button type="button" id="salir-miembro" hidden>
+          Cerrar sesión
+        </button>
+      </div>
+    </section>
+
+    <section id="admin" hidden class="admin-layout">
+      <aside id="admin-nav" class="barra-lateral" aria-label="Navegación de administración">
+        <nav>
+          <button type="button" class="nav-admin activo" data-view="vista-resumen">
+            Resumen
+          </button>
+          <button type="button" class="nav-admin" data-view="vista-cuota">
+            Generar cuota
+          </button>
+          <button type="button" class="nav-admin" data-view="vista-cargo">
+            Crear cargo
+          </button>
+          <button type="button" class="nav-admin" data-view="vista-pago">
+            Registrar abono
+          </button>
+          <button type="button" class="nav-admin" data-view="vista-egreso">
+            Registrar egreso
+          </button>
+          <button type="button" class="nav-admin" data-view="vista-corte">
+            Corte de caja
+          </button>
+          <button type="button" class="nav-admin" data-view="vista-usuarios">
+            Administración de Usuarios
+          </button>
+          <button type="button" class="nav-admin" data-view="vista-cobros">
+            Administración de Cobros
+          </button>
+          <button type="button" id="salir" class="logout-menu" hidden>
+            Cerrar sesión
+          </button>
+        </nav>
+      </aside>
+
+      <div class="contenido-admin">
+        <section class="vista-admin" id="vista-resumen">
+          <h2>Resumen</h2>
+          <div id="resumen" class="cards"></div>
+        </section>
+
+        <section class="vista-admin" id="vista-cuota" hidden>
+          <h2>Generar cuota mensual ordinaria</h2>
+          <form id="form-cuota">
+            <label>Miembro
+              <select name="id_usuario" id="cuota-miembro" required></select>
+            </label>
+            <label>Mes
+              <select name="periodo_mes" required>
+                <option value="1">Enero</option><option value="2">Febrero</option>
+                <option value="3">Marzo</option><option value="4">Abril</option>
+                <option value="5">Mayo</option><option value="6">Junio</option>
+                <option value="7">Julio</option><option value="8">Agosto</option>
+                <option value="9">Septiembre</option><option value="10">Octubre</option>
+                <option value="11">Noviembre</option><option value="12">Diciembre</option>
+              </select>
+            </label>
+            <label>Año
+              <input name="periodo_anio" type="number" min="2000" max="9999" required>
+            </label>
+            <button>Generar cuota</button>
+          </form>
+        </section>
+
+        <section class="vista-admin" id="vista-cargo" hidden>
+          <h2>Crear cargo extraordinario</h2>
+          <form id="form-cargo">
+            <label>Miembro
+              <select name="id_usuario" id="miembro-select" required></select>
+            </label>
+            <label>Concepto
+              <input name="concepto" required maxlength="150">
+            </label>
+            <label>Monto
+              <input name="monto_total" type="number" min="0.01" step="0.01" required>
+            </label>
+            <button>Crear cargo</button>
+          </form>
+        </section>
+
+        <section class="vista-admin" id="vista-pago" hidden>
+          <h2>Registrar abono</h2>
+          <form id="form-pago">
+            <label>Miembro
+              <select name="id_usuario" id="pago-miembro" required></select>
+            </label>
+            <label>Cargo
+              <select name="id_cargo" id="pago-cargo" required disabled>
+                <option value="">Selecciona primero un miembro</option>
+              </select>
+            </label>
+            <label>Monto
+              <input name="monto" type="number" min="0.01" step="0.01" required>
+            </label>
+            <label>Método
+              <select name="metodo_pago">
+                <option>EFECTIVO</option>
+                <option>TRANSFERENCIA</option>
+                <option>TARJETA</option>
+              </select>
+            </label>
+            <label>Referencia
+              <input name="referencia" maxlength="80">
+            </label>
+            <button>Registrar abono</button>
+          </form>
+        </section>
+
+        <section class="vista-admin" id="vista-egreso" hidden>
+          <h2>Registrar egreso</h2>
+          <form id="form-egreso">
+            <label>Concepto <input name="concepto" required maxlength="150"></label>
+            <label>Categoría <input name="categoria" required maxlength="60"></label>
+            <label>Monto
+              <input name="monto" type="number" min="0.01" step="0.01" required>
+            </label>
+            <label>Comprobante <input name="comprobante_ref" maxlength="100"></label>
+            <button>Guardar egreso</button>
+          </form>
+        </section>
+
+        <section class="vista-admin" id="vista-corte" hidden>
+          <h2>Corte de caja</h2>
+          <form id="form-corte">
+            <label>Inicio <input name="inicio" type="date" required></label>
+            <label>Fin <input name="fin" type="date" required></label>
+            <button>Consultar corte</button>
+          </form>
+          <div id="corte"></div>
+        </section>
+
+        <section class="vista-admin" id="vista-usuarios" hidden>
+          <h2>Administrar usuarios</h2>
+
+          <h3>Agregar miembro</h3>
+          <form id="form-usuario">
+            <label>Nombre completo
+              <input name="nombre_completo" maxlength="120" required>
+            </label>
+            <label>Correo
+              <input name="correo" type="email" maxlength="100" required>
+            </label>
+            <label>Número de socio
+              <input name="numero_socio" maxlength="20">
+            </label>
+            <label>Cuota mensual base
+              <input name="cuota_mensual_base" type="number" min="0" step="0.01" value="0" required>
+            </label>
+            <label>Contraseña inicial
+              <input name="password" type="password" minlength="12" autocomplete="new-password" required>
+            </label>
+            <button>Crear cuenta</button>
+          </form>
+
+          <h3>Cuentas existentes</h3>
+          <div id="lista-usuarios"></div>
+        </section>
+        <section class="vista-admin" id="vista-cobros" hidden>
+          <h2>Administración de cobros</h2>
+
+          <form id="form-buscar-cobros">
+            <label>Miembro
+              <select id="cobros-miembro" required>
+                <option value="">Selecciona un miembro</option>
+              </select>
+            </label>
+            <button type="submit">Ver cobros</button>
+          </form>
+
+          <div id="lista-cobros"></div>
+        </section>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>

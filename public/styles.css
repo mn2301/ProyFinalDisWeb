@@ -1,0 +1,408 @@
+:root {
+    --header-height: 60px;
+    font-family: system-ui, sans-serif;
+    color: #1e293b;
+    background: #f3f6fa;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+header {
+    background: #1e3a5f;
+    color: white;
+    padding: 1rem max(1rem, calc((100% - 1000px)/2));
+    position: sticky;
+    top: 0;
+    z-index: 1003;
+}
+
+header h1 {
+    font-size: 22px;
+    display: inline-block;
+    margin: 0 1rem 0 0;
+}
+
+header button {
+    float: right;
+}
+
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+section {
+    background: white;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: 1rem;
+}
+
+label {
+    display: grid;
+    gap: .35rem;
+}
+
+input, select, button {
+    font: inherit;
+    padding: .6rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    color: white;
+    background: #1e3a5f;
+    border: 0;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #315b88;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th, td {
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+    padding: .7rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.cards article {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    min-height: 150px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #eef4fb;
+    border-radius: 8px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.acciones-admin {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 1rem 0;
+}
+
+dialog {
+    width: min(540px, calc(100% - 2rem));
+    max-height: 85vh;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 12px;
+    padding: 1.25rem;
+    box-shadow: 0 20px 60px #0f172a44;
+}
+
+dialog::backdrop {
+    background: #0f172a99;
+}
+
+.modal-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.modal-cabecera h2 {
+    margin: 0;
+    font-size: 1.25rem;
+}
+
+.cerrar-modal {
+    background: transparent;
+    color: #334155;
+    font-size: 1.6rem;
+    padding: 0 .5rem;
+}
+
+dialog form {
+    display: grid;
+    gap: 1rem;
+}
+
+dialog label {
+    display: grid;
+    gap: .35rem;
+}
+
+.modal-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: .75rem;
+    margin-top: .5rem;
+}
+
+.cancelar-modal {
+    background: #64748b;
+}
+
+.admin-layout {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.barra-lateral {
+    position: sticky;
+    top: 1rem;
+    background: white;
+    padding: .75rem;
+    border-radius: 10px;
+}
+
+.barra-lateral nav {
+    display: grid;
+    gap: .35rem;
+}
+
+.nav-admin {
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #1e293b;
+}
+
+.nav-admin:hover,
+.nav-admin.activo {
+    background: #e8f0fa;
+    color: #1e3a5f;
+}
+
+.contenido-admin {
+    min-width: 0;
+}
+
+.contenido-admin > .vista-admin {
+    margin: 0;
+}
+
+.contenido-admin form {
+    margin-top: 1rem;
+}
+
+@media (max-width: 700px) {
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .barra-lateral {
+        position: static;
+    }
+
+    .barra-lateral nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.tarjeta-resumen {
+    display: grid;
+    gap: .4rem;
+}
+
+.tarjeta-resumen span {
+    font-size: .9rem;
+    font-weight: 600;
+}
+
+.tarjeta-resumen strong {
+    display: block;
+    width: 100%;
+    text-align: right;
+    font-size: clamp(1.75rem, 4vw, 2rem);
+    line-height: 1.1;
+    font-weight: 750;
+    letter-spacing: -.03em;
+    overflow-wrap: anywhere;
+}
+
+.usuario-item {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.usuario-item > div {
+    display: grid;
+    gap: .25rem;
+}
+
+.usuario-item span,
+.usuario-item small {
+    color: #475569;
+}
+
+.usuario-item form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .75rem;
+}
+
+.usuario-item label {
+    display: grid;
+    gap: .35rem;
+}
+
+.menu-toggle {
+    display: none;
+}
+
+@media (max-width: 700px) {
+    .admin-layout {
+        position: relative;
+        display: block;
+    }
+
+    .menu-toggle:not([hidden]) {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 1rem 0 0;
+        padding: .55rem .75rem;
+        color: white;
+        background: #315b88;
+    }
+
+    .barra-lateral {
+        position: fixed;
+        z-index: 1001;
+        top: var(--header-height);
+        bottom: 0;
+        left: 0;
+        width: min(280px, 85vw);
+        overflow-y: auto;
+        border-radius: 0 12px 0 0;
+        box-shadow: 8px 0 28px #0f172a33;
+        transform: translateX(-105%);
+        transition: transform .2s ease;
+    }
+
+    .menu-abierto .barra-lateral {
+        transform: translateX(0);
+    }
+
+    .menu-abierto::after {
+        content: "";
+        position: fixed;
+        z-index: 1000;
+        inset: var(--header-height) 0 0;
+        background: #0f172a88;
+    }
+
+    .barra-lateral nav {
+        display: grid;
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .barra-lateral {
+        transition: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        color: #e2e8f0;
+        background: #0f172a;
+    }
+
+    body {
+        background: #0f172a;
+        color: #e2e8f0;
+    }
+
+    main,
+    section,
+    .barra-lateral {
+        background: #1e293b;
+        color: #e2e8f0;
+    }
+
+    input,
+    select {
+        background: #0f172a;
+        color: #e2e8f0;
+        border-color: #475569;
+    }
+
+    input::placeholder {
+        color: #94a3b8;
+    }
+
+    th,
+    td,
+    .usuario-item {
+        border-color: #334155;
+    }
+
+    .cards article {
+        background: #26364b;
+        color: #e2e8f0;
+    }
+
+    .nav-admin {
+        color: #e2e8f0;
+    }
+
+    .nav-admin:hover,
+    .nav-admin.activo {
+        background: #334155;
+        color: #bfdbfe;
+    }
+
+    .usuario-item span,
+    .usuario-item small {
+        color: #cbd5e1;
+    }
+
+    dialog {
+        background: #1e293b;
+        color: #e2e8f0;
+    }
+
+    .cerrar-modal {
+        color: #e2e8f0;
+    }
+}
